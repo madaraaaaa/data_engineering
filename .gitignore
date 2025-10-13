@@ -205,3 +205,13 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+
+# Ignore the entire database volume folder
+project_one/ny_taxi/
+
+# Also good practice to ignore other large or local files
+new_env/
+.ipynb_checkpoints/
+*.csv
+*.parquet
