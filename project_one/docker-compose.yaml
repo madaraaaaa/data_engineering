@@ -1,0 +1,25 @@
+services:
+  pgdatabase:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=root
+      - POSTGRES_DB=ny_taxi
+    volumes:
+      - ny_taxi:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    # START of Corrected Indentation
+    healthcheck: # 4 spaces from the start of 'pgdatabase'
+      test: ["CMD","pg_isready","-U","airflow"] # 6 spaces (2 from parent)
+      interval: 5s
+      retries: 5
+    restart: always # 4 spaces, same as 'volumes', 'ports', and 'healthcheck'
+    # END of Corrected Indentation
+docker run -it \
+  -e POSTGRES_USER="root" \
+  -e POSTGRES_PASSWORD="root" \
+  -e POSTGRES_DB="ny_taxi" \
+  -v c:/Users/mahmo/data_engineering/project_one/ny_taxi:/var/lib/postgresql/data \
+  -p 5432:5432 \
+  postgres:13
